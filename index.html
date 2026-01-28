@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My First Electron App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .counter {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #fff;
+        }
+
+        .info {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .platform-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 My First Electron App!</h1>
+        <p class="subtitle">Welcome to desktop application development</p>
+        
+        <div class="card">
+            <h2>Counter Example</h2>
+            <div class="counter" id="counter">0</div>
+            <div>
+                <button id="increment">+ Increment</button>
+                <button id="decrement">- Decrement</button>
+                <button id="reset">Reset</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>System Information</h2>
+            <div class="platform-info">
+                <p>Platform: <span id="platform"></span></p>
+                <p>Node Version: <span id="node-version"></span></p>
+                <p>Electron Version: <span id="electron-version"></span></p>
+            </div>
+            
+            <button id="show-dialog">Show Dialog Box</button>
+            <button id="open-dev">Open Developer Tools</button>
+        </div>
+
+        <div class="info">
+            <p>This is a native Windows application built with Electron.js</p>
+            <p>You can access the full Node.js API from here!</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const counterElement = document.getElementById('counter');
+        const incrementBtn = document.getElementById('increment');
+        const decrementBtn = document.getElementById('decrement');
+        const resetBtn = document.getElementById('reset');
+        const showDialogBtn = document.getElementById('show-dialog');
+        const openDevBtn = document.getElementById('open-dev');
+        
+        // Counter functionality
+        let count = 0;
+        
+        incrementBtn.addEventListener('click', () => {
+            count++;
+            counterElement.textContent = count;
+        });
+        
+        decrementBtn.addEventListener('click', () => {
+            count--;
+            counterElement.textContent = count;
+        });
+        
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            counterElement.textContent = count;
+        });
+        
+        // Show system information
+        document.getElementById('platform').textContent = process.platform;
+        document.getElementById('node-version').textContent = process.versions.node;
+        document.getElementById('electron-version').textContent = process.versions.electron;
+        
+        // Dialog example
+        showDialogBtn.addEventListener('click', () => {
+            const { dialog } = require('electron').remote;
+            dialog.showMessageBox({
+                type: 'info',
+                title: 'Hello!',
+                message: 'This is a native dialog box!',
+                buttons: ['OK', 'Cancel']
+            });
+        });
+        
+        // Open DevTools
+        openDevBtn.addEventListener('click', () => {
+            const { getCurrentWindow } = require('electron').remote;
+            getCurrentWindow().webContents.openDevTools();
+        });
+        
+        // You can use Node.js modules here!
+        const fs = require('fs');
+        const os = require('os');
+        
+        console.log('Home directory:', os.homedir());
+        console.log('CPU cores:', os.cpus().length);
+    </script>
+</body>
+</html>

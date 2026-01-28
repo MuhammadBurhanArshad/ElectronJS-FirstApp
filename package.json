@@ -1,0 +1,17 @@
+{
+  "name": "my-first-electron-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+ "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "Muhammad Burhan",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^40.0.0"
+  }
+}
